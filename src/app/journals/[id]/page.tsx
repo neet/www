@@ -10,20 +10,20 @@ import { parse } from "@/utils/parse";
 import { sanitize } from "@/utils/sanitize";
 
 type ArticlePageProps = {
-  readonly params: {
+  readonly params: Promise<{
     readonly id: string;
-  };
-  readonly searchParams: {
+  }>;
+  readonly searchParams: Promise<{
     readonly draftKey?: string;
-  };
+  }>;
 };
 
 export async function generateMetadata(
   props: ArticlePageProps,
   parent: ResolvingMetadata,
 ): Promise<Metadata> {
-  const { id } = props.params;
-  const { draftKey } = props.searchParams;
+  const { id } = await props.params;
+  const { draftKey } = await props.searchParams;
 
   const data = await client.get<Blog>({
     endpoint: "blogs",
@@ -49,8 +49,8 @@ export async function generateMetadata(
 export const revalidate = 86_400;
 
 export default async function Page(props: ArticlePageProps) {
-  const { id } = props.params;
-  const { draftKey } = props.searchParams;
+  const { id } = await props.params;
+  const { draftKey } = await props.searchParams;
 
   if (draftKey != null) {
     noStore();
@@ -95,7 +95,7 @@ export default async function Page(props: ArticlePageProps) {
           <Image
             className={clsx(
               "mt-4 rounded-lg",
-              "border-b-8 border-l-4 border-r-8 border-t-4",
+              "border-t-4 border-r-8 border-b-8 border-l-4",
               "border-black bg-black shadow-lg",
               "dark:border dark:border-zinc-700",
             )}
@@ -108,7 +108,7 @@ export default async function Page(props: ArticlePageProps) {
           />
         </header>
 
-        <div className="-mt-24 box-border w-full border-y border-zinc-200 bg-white px-4 pb-8 pt-32 md:px-0 dark:border-zinc-700 dark:bg-black">
+        <div className="-mt-24 box-border w-full border-y border-zinc-200 bg-white px-4 pt-32 pb-8 md:px-0 dark:border-zinc-700 dark:bg-black">
           <div className="m-auto max-w-screen-sm">
             <div className="prose prose-lg prose-zinc dark:prose-invert prose-figcaption:text-center">
               {parse(data.content)}

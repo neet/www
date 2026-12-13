@@ -53,8 +53,8 @@ export default function RootLayout({
       <body
         className={clsx(
           "bg-zinc-50 font-sans antialiased",
-          "heropattern-banknote-zinc-100 selection:bg-blue-500 selection:text-white dark:bg-zinc-900 dark:heropattern-banknote-zinc-950",
-          "grid min-h-[100svh] grid-cols-[100%] grid-rows-[auto,1fr,auto]",
+          "heropattern-banknote-zinc-100 dark:heropattern-banknote-zinc-950 selection:bg-blue-500 selection:text-white dark:bg-zinc-900",
+          "grid min-h-[100svh] grid-cols-[100%] grid-rows-[auto_1fr_auto]",
         )}
       >
         <Banner />

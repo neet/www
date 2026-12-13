@@ -66,7 +66,7 @@ export const ContactCard: FC<ContactCardProps> = (props) => {
         "flex flex-col items-center",
         "rounded-lg p-3",
         "border",
-        "outline-2 outline-offset-4 outline-blue-500 focus:outline",
+        "outline-offset-4 outline-blue-500 focus:outline focus-visible:outline-2",
         "border-zinc-200 bg-white hover:bg-zinc-100",
         "dark:border-zinc-700 dark:bg-black dark:hover:bg-zinc-900",
         "cursor-pointer",
