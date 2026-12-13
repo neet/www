@@ -58,7 +58,7 @@ export default function RootLayout({
         )}
       >
         <Banner />
-        {children}
+        <main>{children}</main>
         <ContentInfo />
       </body>
 
