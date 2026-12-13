@@ -27,7 +27,7 @@ export const Banner: FC<BannerProps> = (props) => {
             <li>
               <Link
                 href="/journals"
-                className="lowercase text-blue-600 underline dark:text-blue-400"
+                className="text-blue-600 lowercase underline dark:text-blue-400"
               >
                 Journal
               </Link>
@@ -35,7 +35,7 @@ export const Banner: FC<BannerProps> = (props) => {
             <li>
               <Link
                 href="/contact"
-                className="lowercase text-blue-600 underline dark:text-blue-400"
+                className="text-blue-600 lowercase underline dark:text-blue-400"
               >
                 Contact
               </Link>
